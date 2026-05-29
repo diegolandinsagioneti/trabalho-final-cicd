@@ -1,25 +1,21 @@
+const pagamentos = [];
+
 export class ServicoDePagamento {
 
-  constructor() {
-    this.pagamentos = [];
-  }
+    pagar(codigoBarras, empresa, valor) {
+        const pagamento = {
+            codigoBarras: codigoBarras,
+            empresa: empresa,
+            valor: valor,
+            categoria: valor > 100.00 ? 'cara' : 'padrão'
+        };
 
-  pagar(codigoBarras, empresa, valor) {
+        pagamentos.push(pagamento);
 
-    const pagamento = {
-      codigoBarras: codigoBarras,
-      empresa: empresa,
-      valor: valor,
-      categoria: valor > 100 ? 'cara' : 'padrão'
-    };
+        return pagamentos.at(-1);
+    }
 
-    this.pagamentos.push(pagamento);
-
-    return pagamento;
-  }
-
-  consultarUltimoPagamento() {
-    return this.pagamentos.at(-1);
-  }
-
+    consultarUltimoPagamento() {
+        return pagamentos.at(-1);
+    }
 }
