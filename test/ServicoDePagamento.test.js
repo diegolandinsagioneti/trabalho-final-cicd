@@ -8,12 +8,12 @@ describe('Testes do Serviço de Pagamento', function () {
 
         const pagamento = servicoDePagamento.pagar(
             '0987-7656-3475',
-            'Samar',
+            'Julius de Lima',
             156.87
         );
 
         assert.equal(pagamento.codigoBarras, '0987-7656-3475');
-        assert.equal(pagamento.empresa, 'Samar');
+        assert.equal(pagamento.empresa, 'Julius de Lima');
         assert.equal(pagamento.valor, 156.87);
         assert.equal(pagamento.categoria, 'cara');
     });
@@ -23,12 +23,12 @@ describe('Testes do Serviço de Pagamento', function () {
 
         const pagamento = servicoDePagamento.pagar(
             '1111-2222-3333',
-            'Copel',
+            'Coca Cola SA',
             80.50
         );
 
         assert.equal(pagamento.codigoBarras, '1111-2222-3333');
-        assert.equal(pagamento.empresa, 'Copel');
+        assert.equal(pagamento.empresa, 'Coca Cola SA');
         assert.equal(pagamento.valor, 80.50);
         assert.equal(pagamento.categoria, 'padrão');
     });
