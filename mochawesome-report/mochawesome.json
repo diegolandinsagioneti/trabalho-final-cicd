@@ -1,0 +1,138 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-06-17T00:56:55.435Z",
+    "end": "2026-06-17T00:56:55.445Z",
+    "duration": 10,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3c5c403f-d68a-48da-810e-24d03d46a913",
+      "title": "",
+      "fullFile": "C:\\projetos\\trabalhoPagamento\\test\\ServicoDePagamento.test.js",
+      "file": "\\test\\ServicoDePagamento.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ac1c6a91-748f-494d-b715-0cd03a209e05",
+          "title": "Testes do Serviço de Pagamento",
+          "fullFile": "C:\\projetos\\trabalhoPagamento\\test\\ServicoDePagamento.test.js",
+          "file": "\\test\\ServicoDePagamento.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve pagar uma conta com categoria cara",
+              "fullTitle": "Testes do Serviço de Pagamento Deve pagar uma conta com categoria cara",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const servicoDePagamento = new ServicoDePagamento();\nconst pagamento = servicoDePagamento.pagar(\n    '0987-7656-3475',\n    'Julius de Lima',\n    156.87\n);\nassert.equal(pagamento.codigoBarras, '0987-7656-3475');\nassert.equal(pagamento.empresa, 'Julius de Lima');\nassert.equal(pagamento.valor, 156.87);\nassert.equal(pagamento.categoria, 'cara');",
+              "err": {},
+              "uuid": "fa28f0e6-4cfa-4435-bb46-b2756bd2c4c3",
+              "parentUUID": "ac1c6a91-748f-494d-b715-0cd03a209e05",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve pagar uma conta com categoria padrão",
+              "fullTitle": "Testes do Serviço de Pagamento Deve pagar uma conta com categoria padrão",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const servicoDePagamento = new ServicoDePagamento();\nconst pagamento = servicoDePagamento.pagar(\n    '1111-2222-3333',\n    'Coca Cola SA',\n    80.50\n);\nassert.equal(pagamento.codigoBarras, '1111-2222-3333');\nassert.equal(pagamento.empresa, 'Coca Cola SA');\nassert.equal(pagamento.valor, 80.50);\nassert.equal(pagamento.categoria, 'padrão');",
+              "err": {},
+              "uuid": "d705f77e-2abf-46d6-a318-097f254f28e5",
+              "parentUUID": "ac1c6a91-748f-494d-b715-0cd03a209e05",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve consultar o último pagamento realizado",
+              "fullTitle": "Testes do Serviço de Pagamento Deve consultar o último pagamento realizado",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const servicoDePagamento = new ServicoDePagamento();\nservicoDePagamento.pagar('0000-1111-2222', 'Empresa Antiga', 50.00);\nservicoDePagamento.pagar('9999-8888-7777', 'Empresa Nova', 200.00);\nconst ultimoPagamento = servicoDePagamento.consultarUltimoPagamento();\nassert.equal(ultimoPagamento.codigoBarras, '9999-8888-7777');\nassert.equal(ultimoPagamento.empresa, 'Empresa Nova');\nassert.equal(ultimoPagamento.valor, 200.00);\nassert.equal(ultimoPagamento.categoria, 'cara');",
+              "err": {},
+              "uuid": "71004e61-aea6-4391-81a0-58bce13dc5f9",
+              "parentUUID": "ac1c6a91-748f-494d-b715-0cd03a209e05",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "fa28f0e6-4cfa-4435-bb46-b2756bd2c4c3",
+            "d705f77e-2abf-46d6-a318-097f254f28e5",
+            "71004e61-aea6-4391-81a0-58bce13dc5f9"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.6"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
